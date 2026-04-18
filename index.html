@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pindula Impact Malawi | Breaking the Cycle</title>
+  <!-- Font Awesome 6 & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fbf9;
+      color: #1a2c2e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1c6e4a;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5a6e66;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c4a3e;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #f4b942;
+    }
+
+    .btn-nav {
+      background: #1c6e4a;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+    }
+
+    .btn-donate-nav {
+      background: #f4b942;
+      color: #1e2a2a !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b3b2f 0%, #1c6e4a 100%);
+      color: white;
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 i {
+      color: #f4b942;
+      margin-right: 10px;
+    }
+
+    .hero .project-tag {
+      background: rgba(244,185,66,0.2);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .hero-buttons {
+      margin-top: 1.8rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #f4b942;
+      color: #1e2a2a;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      border: 2px solid white;
+      background: transparent;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-donate {
+      background: #f4b942;
+      color: #1e2a2a;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b3b2f;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: #f4b942;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .mv-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .mv-card i {
+      font-size: 2.5rem;
+      color: #f4b942;
+      margin-bottom: 1rem;
+    }
+
+    .values-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.5rem 0;
+    }
+
+    .value-badge {
+      background: #eef6f2;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thematic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .thematic-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .team-placeholder {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eef6f2, #d0e0d8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border: 3px solid #f4b942;
+    }
+
+    .team-placeholder i {
+      font-size: 4rem;
+      color: #1c6e4a;
+    }
+
+    .team-card h3 {
+      color: #1c6e4a;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-position {
+      color: #f4b942;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .campaign-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 1.5rem;
+      border-left: 5px solid #f4b942;
+    }
+
+    .campaign-card ul {
+      padding-left: 1.2rem;
+    }
+
+    .campaign-card li {
+      margin: 0.5rem 0;
+    }
+
+    .timeline {
+      background: #eef6f2;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .timeline-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .role-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .role-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1c6e4a;
+    }
+
+    .role-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .role-list li {
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-list i {
+      color: #f4b942;
+      width: 1.4rem;
+    }
+
+    .benefits-bar {
+      background: #eef6f2;
+      border-radius: 1rem;
+      padding: 1.2rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .donation-section {
+      background: linear-gradient(135deg, #1c6e4a, #0b3b2f);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      color: white;
+      text-align: center;
+    }
+
+    .donation-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .donation-amount {
+      background: rgba(255,255,255,0.2);
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .donation-custom {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .donation-custom input {
+      padding: 0.8rem;
+      border-radius: 40px;
+      border: none;
+      width: 200px;
+      text-align: center;
+    }
+
+    .btn-donate-section {
+      background: #f4b942;
+      color: #1e2a2a;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-section {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      border: 1.5px solid #d0e0d8;
+      font-family: inherit;
+    }
+
+    button {
+      background: #1c6e4a;
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      font-weight: 700;
+      border-radius: 3rem;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .contact-bar {
+      background: #f9f3e7;
+      padding: 1.2rem;
+      border-radius: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #5a6e66;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid, .full-width {
+        grid-column: span 1;
+      }
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="pindula-logo.png" alt="Pindula Impact Logo">
+    <div class="logo-text">
+      Pindula Impact Malawi
+      <span>Empowering Youth, Transforming Communities</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#team">Team</a>
+    <a href="#campaign">Campaign</a>
+    <a href="#volunteer">Volunteer</a>
+    <a href="#donate" class="btn-donate-nav">Donate</a>
+    <a href="#apply" class="btn-nav">Apply Now</a>
+  </div>
+</nav>
+
+<div class="container" id="home">
+  <div class="hero">
+    <div class="project-tag"><i class="fas fa-fist-raised"></i> Active Campaign: Breaking the Cycle</div>
+    <h1><i class="fas fa-users"></i> Empowering Youth,<br>Transforming Communities</h1>
+    <p style="font-size: 1.1rem; max-width: 600px;">A Malawi where young people, especially young women, are empowered, skilled, and confident to shape their future.</p>
+    <div class="hero-buttons">
+      <a href="#campaign" class="btn-primary"><i class="fas fa-info-circle"></i> Learn About Our Campaign</a>
+      <a href="#donate" class="btn-donate"><i class="fas fa-heart"></i> Support Our Work</a>
+      <a href="#apply" class="btn-outline"><i class="fas fa-hand-peace"></i> Join as Volunteer</a>
+    </div>
+  </div>
+
+  <div id="about">
+    <div class="section-title"><i class="fas fa-leaf"></i> About Pindula Impact Malawi</div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <i class="fas fa-eye"></i>
+        <h3>Our Vision</h3>
+        <p>A Malawi where young people, especially young women, are empowered, skilled, and confident to shape their future and transform their communities.</p>
+      </div>
+      <div class="mv-card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Our Mission</h3>
+        <p>To empower young people through mentorship, creative development, and practical skills training, while promoting self-reliance and sustainable community transformation.</p>
+      </div>
+    </div>
+
+    <h3 style="margin: 1.5rem 0 0.8rem 0;"><i class="fas fa-gem"></i> Core Values</h3>
+    <div class="values-grid">
+      <span class="value-badge"><i class="fas fa-rocket"></i> Empowerment</span>
+      <span class="value-badge"><i class="fas fa-shield-alt"></i> Integrity</span>
+      <span class="value-badge"><i class="fas fa-paintbrush"></i> Creativity</span>
+      <span class="value-badge"><i class="fas fa-globe"></i> Inclusiveness</span>
+      <span class="value-badge"><i class="fas fa-clipboard-list"></i> Accountability</span>
+      <span class="value-badge"><i class="fas fa-lightbulb"></i> Innovation</span>
+    </div>
+
+    <h3 style="margin: 1.5rem 0 0.8rem 0;"><i class="fas fa-chalkboard-user"></i> Thematic Areas</h3>
+    <div class="thematic-grid">
+      <div class="thematic-item"><i class="fas fa-hand-fist"></i> Youth Empowerment</div>
+      <div class="thematic-item"><i class="fas fa-venus-mars"></i> Gender Equality</div>
+      <div class="thematic-item"><i class="fas fa-laptop-code"></i> Digital Skills</div>
+      <div class="thematic-item"><i class="fas fa-palette"></i> Creative Arts</div>
+      <div class="thematic-item"><i class="fas fa-heartbeat"></i> SRHR</div>
+      <div class="thematic-item"><i class="fas fa-city"></i> Civic Engagement</div>
+    </div>
+  </div>
+
+  <div id="team">
+    <div class="section-title"><i class="fas fa-users"></i> Our Team</div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-placeholder"><i class="fas fa-user-circle"></i></div>
+        <h3>Raymond Ernest Misasi</h3>
+        <div class="team-position">Founder & Executive Director</div>
+      </div>
+      <div class="team-card">
+        <div class="team-placeholder"><i class="fas fa-user-circle"></i></div>
+        <h3>Sarah Chiumia</h3>
+        <div class="team-position">Programs Coordinator</div>
+      </div>
+      <div class="team-card">
+        <div class="team-placeholder"><i class="fas fa-user-circle"></i></div>
+        <h3>Michael Banda</h3>
+        <div class="team-position">Communications Lead</div>
+      </div>
+      <div class="team-card">
+        <div class="team-placeholder"><i class="fas fa-user-circle"></i></div>
+        <h3>Grace Phiri</h3>
+        <div class="team-position">Youth Mentor</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="campaign">
+    <div class="section-title"><i class="fas fa-chart-line"></i> Breaking the Cycle Campaign</div>
+    <div class="campaign-grid">
+      <div class="campaign-card">
+        <h3><i class="fas fa-exclamation-triangle"></i> The Problem</h3>
+        <ul>
+          <li>Rising alcohol & cigarette use among youth</li>
+          <li>Economic exclusion & unemployment</li>
+          <li>Limited mentorship & life skills</li>
+          <li>Mental health challenges & trauma</li>
+          <li>Weak regulation of alcohol sales</li>
+        </ul>
+      </div>
+      <div class="campaign-card">
+        <h3><i class="fas fa-lightbulb"></i> Our Solution</h3>
+        <ul>
+          <li>Youth-led community dialogues</li>
+          <li>Peer education & mentorship</li>
+          <li>SRHR & mental health integration</li>
+          <li>Advocacy for regulation enforcement</li>
+          <li>Community Action Days</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline">
+      <h3><i class="fas fa-calendar-alt"></i> Implementation Timeline: April - November 2026</h3>
+      <div class="timeline-steps">
+        <div class="step"><i class="fas fa-clipboard-list"></i><br>Apr-May<br>Survey</div>
+        <div class="step"><i class="fas fa-comments"></i><br>Jun-Aug<br>Dialogues</div>
+        <div class="step"><i class="fas fa-chalkboard"></i><br>Sep-Oct<br>Advocacy</div>
+        <div class="step"><i class="fas fa-flag-checkered"></i><br>Nov<br>Action Day</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="donate">
+    <div class="donation-section">
+      <h2><i class="fas fa-heart"></i> Support Our Work</h2>
+      <p>Your donation helps us empower youth, run awareness campaigns, and transform communities across Malawi.</p>
+      <div class="donation-options">
+        <a class="donation-amount" data-amount="10000">MWK 10,000</a>
+        <a class="donation-amount" data-amount="25000">MWK 25,000</a>
+        <a class="donation-amount" data-amount="50000">MWK 50,000</a>
+        <a class="donation-amount" data-amount="100000">MWK 100,000</a>
+        <a class="donation-amount" data-amount="500000">MWK 500,000</a>
+      </div>
+      <div class="donation-custom">
+        <input type="number" id="customAmount" placeholder="Enter amount (MWK)" min="1000">
+        <button class="btn-donate-section" id="donateNowBtn"><i class="fas fa-hand-holding-heart"></i> Donate Now</button>
+      </div>
+      <div style="background: rgba(255,255,255,0.15); border-radius: 1rem; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+        <h3 style="color: #f4b942; margin-bottom: 1rem;"><i class="fas fa-university"></i> Bank Transfer Details</h3>
+        <p><strong>Bank:</strong> Standard Bank Malawi</p>
+        <p><strong>Account Name:</strong> Pindula Impact Malawi</p>
+        <p><strong>Account Number:</strong> 910008764244</p>
+        <p><strong>Currency:</strong> Malawian Kwacha (MWK)</p>
+      </div>
+      <div style="background: rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.2rem; margin-top: 1rem; text-align: left;">
+        <h3 style="color: #f4b942; margin-bottom: 0.8rem;"><i class="fas fa-mobile-alt"></i> Other Payment Methods</h3>
+        <p><i class="fas fa-mobile"></i> <strong>Airtel Money:</strong> 0995764749</p>
+        <p><i class="fas fa-mobile"></i> <strong>TNM Mpamba:</strong> 0882913995</p>
+        <p><i class="fab fa-paypal"></i> <strong>PayPal:</strong> pindulaimpact@protonmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="volunteer">
+    <div class="section-title"><i class="fas fa-hands-helping"></i> Volunteer Opportunities</div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <h3><i class="fas fa-bullhorn"></i> Communication Officer</h3>
+        <ul class="role-list">
+          <li><i class="fas fa-chart-line"></i> Social Media Management</li>
+          <li><i class="fas fa-pen-fancy"></i> Content Creation</li>
+          <li><i class="fas fa-chart-bar"></i> Reporting & Outreach</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <h3><i class="fas fa-users"></i> Youth Coordinator</h3>
+        <ul class="role-list">
+          <li><i class="fas fa-child"></i> Youth Programs</li>
+          <li><i class="fas fa-handshake"></i> Community Engagement</li>
+          <li><i class="fas fa-calendar-check"></i> Event Coordination</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <h3><i class="fas fa-chalkboard-user"></i> Peer Educator</h3>
+        <ul class="role-list">
+          <li><i class="fas fa-comments"></i> Peer Education</li>
+          <li><i class="fas fa-graduation-cap"></i> Mentorship</li>
+          <li><i class="fas fa-bullhorn"></i> Awareness Campaigns</li>
+        </ul>
+      </div>
+    </div>
+    <div class="benefits-bar">
+      <span><i class="fas fa-chalkboard-user"></i> Training</span>
+      <span><i class="fas fa-comments"></i> Mentorship</span>
+      <span><i class="fas fa-globe-africa"></i> Community Impact</span>
+      <span><i class="fas fa-certificate"></i> Certificate of Experience</span>
+    </div>
+  </div>
+
+  <div class="form-section" id="apply">
+    <div class="section-title"><i class="fas fa-file-alt"></i> Apply for a Volunteer Position</div>
+    <p>Send your CV & Cover Letter. Join us in empowering youth and transforming communities!</p>
+    <form id="volunteerForm">
+      <div class="form-grid">
+        <div>
+          <label><i class="fas fa-user"></i> Full Name *</label>
+          <input type="text" id="fullname" required>
+        </div>
+        <div>
+          <label><i class="fas fa-envelope"></i> Email Address *</label>
+          <input type="email" id="email" required>
+        </div>
+        <div>
+          <label><i class="fas fa-phone"></i> Phone Number *</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div>
+          <label><i class="fas fa-briefcase"></i> Select Role *</label>
+          <select id="role" required>
+            <option value="">-- Choose a vacancy --</option>
+            <option value="Communication Officer">Communication Officer</option>
+            <option value="Youth Coordinator">Youth Coordinator</option>
+            <option value="Peer Educator">Peer Educator</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label><i class="fas fa-pen-alt"></i> Cover Letter *</label>
+          <textarea id="cover" rows="4" required placeholder="Tell us about your passion, relevant experience, and why you want to join Pindula Impact..."></textarea>
+        </div>
+        <div class="full-width">
+          <label><i class="fas fa-paperclip"></i> Upload CV (PDF, DOC, DOCX) *</label>
+          <input type="file" id="cv" accept=".pdf,.doc,.docx" required>
+          <small style="color: gray;">Maximum file size: 5MB</small>
+        </div>
+      </div>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Submit Application</button>
+      <div id="formMsg" style="margin-top: 1rem;"></div>
+    </form>
+  </div>
+
+  <div class="contact-bar">
+    <span><i class="fas fa-envelope-open-text"></i> pindulaimpact@protonmail.com</span>
+    <span><i class="fas fa-phone-volume"></i> 0995764749 / 0882913995</span>
+    <span><i class="fas fa-map-marker-alt"></i> Gesha along M1 Road, Malawi</span>
+  </div>
+
+  <footer>
+    <i class="fas fa-seedling"></i> Pindula Impact Malawi — Empowering Youth, Transforming Communities<br>
+    <strong>Deadline to apply: 27 April 2026</strong>
+  </footer>
+</div>
+
+<script>
+document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var msgDiv = document.getElementById('formMsg');
+  var fullname = document.getElementById('fullname').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var phone = document.getElementById('phone').value.trim();
+  var role = document.getElementById('role').value;
+  var cover = document.getElementById('cover').value.trim();
+  var file = document.getElementById('cv').files[0];
+
+  if (!fullname || !email || !phone || !role || !cover) {
+    msgDiv.innerHTML = '<span style="color:#b13e3e;"><i class="fas fa-exclamation-circle"></i> Please fill in all required fields.</span>';
+    return;
+  }
+  if (!file) {
+    msgDiv.innerHTML = '<span style="color:#b13e3e;"><i class="fas fa-exclamation-circle"></i> Please upload your CV.</span>';
+    return;
+  }
+
+  msgDiv.innerHTML = '<span style="color:#1c6e4a;"><i class="fas fa-spinner fa-pulse"></i> Submitting application...</span>';
+
+  setTimeout(function() {
+    var apps = JSON.parse(localStorage.getItem('pindula_applications') || '[]');
+    apps.push({
+      id: 'APP-' + Date.now(),
+      fullname: fullname,
+      email: email,
+      phone: phone,
+      role: role,
+      cover: cover,
+      fileName: file.name,
+      date: new Date().toISOString()
+    });
+    localStorage.setItem('pindula_applications', JSON.stringify(apps));
+    msgDiv.innerHTML = '<span style="color:#1c6e4a;"><i class="fas fa-check-circle"></i> Application submitted successfully! We will contact you soon.</span>';
+    document.getElementById('volunteerForm').reset();
+  }, 1000);
+});
+
+document.getElementById('donateNowBtn').addEventListener('click', function() {
+  var customAmount = document.getElementById('customAmount').value;
+  var amount = customAmount;
+  if (!amount || amount <= 0) {
+    alert('Please enter a valid donation amount (MWK)');
+    return;
+  }
+  alert('Thank you for your donation of MWK ' + amount + '!\n\nPayment Options:\n\nBank Transfer:\nStandard Bank Malawi\nAccount: 910008764244\nName: Pindula Impact Malawi\n\nMobile Money:\nAirtel Money: 0995764749\nTNM Mpamba: 0882913995\n\nPayPal: pindulaimpact@protonmail.com\n\nTogether we can empower youth in Malawi!');
+});
+
+var donateAmounts = document.querySelectorAll('.donation-amount');
+for (var i = 0; i < donateAmounts.length; i++) {
+  donateAmounts[i].addEventListener('click', function(e) {
+    e.preventDefault();
+    var amount = this.getAttribute('data-amount');
+    document.getElementById('customAmount').value = amount;
+  });
+}
+</script>
+
+</body>
+</html>
